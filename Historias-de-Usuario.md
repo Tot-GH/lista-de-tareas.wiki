@@ -2,7 +2,7 @@
 
 ## Sprint 1: Robustez de la Interfaz
 
-### US-01: Identificadores Únicos para las Tareas
+### Historia de Usuario 1 (US-01): Identificadores Únicos para las Tareas
 * **Como** usuario de la lista de tareas
 * **Quiero** que cada tarea tenga un identificador interno único
 * **Para** que el sistema pueda gestionar, notificar y eliminar tareas sin colisiones.
@@ -27,7 +27,7 @@
 
 ## Sprint 3: Persistencia Avanzada de Datos (IndexedDB)
 
-### US-03: Persistencia Avanzada (IndexedDB)
+### Historia de Usuario 3 (US-03): Persistencia Avanzada (IndexedDB)
 * **Como** usuario de la lista de tareas
 * **Quiero** que mis tareas se guarden en una base de datos local robusta e integrada
 * **Para** asegurar que la aplicación funcione de manera fluida y pueda manejar la información de forma segura sin límites de almacenamiento ni bloqueos en la interfaz.
