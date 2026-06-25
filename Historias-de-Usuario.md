@@ -12,7 +12,7 @@
 2. Borrado mediante la función de arreglos `.filter()`.
 3. Sincronización del ID a través de `postMessage` con el Service Worker.
 
-## Planificación del Sprint 2
+## Sprint 2: Soporte sin Conexión (Offline)
 
 ### Historia de Usuario 2 (US-02): Soporte Sin Conexión (Offline)
 * **Como** usuario de la lista de tareas
@@ -21,6 +21,20 @@
 
 ### ✅ Criterios de Aceptación
 1. El Service Worker debe interceptar las peticiones de red.
-2. Los activos estáticos base (index.html, index.js, manifest.json) deben almacenarse en la Cache Storage del navegador durante la fase de instalación.
+2. Los activos estáticos base (`index.html, index.js, manifest.json`) deben almacenarse en la Cache Storage del navegador durante la fase de instalación.
 3. Si el usuario no tiene internet, la aplicación debe responder sirviendo los archivos directamente desde la caché.
-4. El proceso debe quedar registrado en una nueva rama de Git: feat/soporte-offline.
+4. El proceso debe quedar registrado en una nueva rama de Git: `feat/soporte-offline`.
+
+## Sprint 3: Persistencia Avanzada de Datos (IndexedDB)
+
+### US-03: Persistencia Avanzada (IndexedDB)
+* **Como** usuario de la lista de tareas
+* **Quiero** que mis tareas se guarden en una base de datos local robusta e integrada
+* **Para** asegurar que la aplicación funcione de manera fluida y pueda manejar la información de forma segura sin límites de almacenamiento ni bloqueos en la interfaz.
+
+✅ Criterios de Aceptación
+1. La aplicación principal (`index.js`) debe leer las tareas desde IndexedDB de forma asíncrona al iniciar, reemplazando completamente el uso de `localStorage.getItem`.
+2. Las acciones de agregar y eliminar tareas deben reflejarse de forma persistente y asíncrona utilizando transacciones `readwrite` sobre IndexedDB.
+3. El Service Worker (`sw.js`) debe consultar la base de datos IndexedDB directamente para sus operaciones periódicas de verificación de alarmas, eliminando la necesidad de recibir la lista mediante mensajes `postMessage` en tiempo de ejecución.
+4. El Service Worker debe poder actualizar el estado de una tarea (`notificada = true`) directamente en la base de datos local, notificando opcionalmente a la interfaz si esta se encuentra abierta para redibujar la vista en tiempo real.
+5. El proceso debe quedar registrado en una nueva rama de Git: `feat/persistencia-indexeddb`.
