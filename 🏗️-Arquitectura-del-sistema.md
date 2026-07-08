@@ -25,32 +25,32 @@ Se programó el Service Worker (`sw.js`) bajo un enfoque de interceptación de r
 
 ### Contexto (Sprint 3)
 
-El almacenamiento original con localStorage limitaba la escalabilidad y consistencia del sistema por dos motivos fundamentales:
+El almacenamiento original con `localStorage` limitaba la escalabilidad y consistencia del sistema por dos motivos fundamentales:
 
-1. **Bloqueo del Hilo Principal:** Las operaciones de lectura/escritura en localStorage son de naturaleza síncrona, restándole fluidez al renderizado visual de la aplicación.
+1. **Bloqueo del Hilo Principal:** Las operaciones de lectura/escritura en `localStorage` son de naturaleza síncrona, restándole fluidez al renderizado visual de la aplicación.
 
-2. **Aislamiento del Service Worker:** El Service Worker no tiene acceso a localStorage por especificación del navegador, lo que obligaba a mantener un flujo constante de mensajería síncrona en tiempo de ejecución para sincronizar el estado en memoria en segundo plano.
+2. **Aislamiento del Service Worker:** El Service Worker no tiene acceso a `localStorage` por especificación del navegador, lo que obligaba a mantener un flujo constante de mensajería síncrona en tiempo de ejecución para sincronizar el estado en memoria en segundo plano.
 
 ### Implementación
 
-Se ha implementado una base de datos local asíncrona utilizando IndexedDB (lista-tareas-db, versión 1) con un almacén de objetos (Object Store) llamado tareas cuya clave primaria (keyPath) es la propiedad id de cada tarea.
+Se ha implementado una base de datos local asíncrona utilizando IndexedDB (`lista-tareas-db`, versión 1) con un almacén de objetos (`Object Store`) llamado `tareas` cuya clave primaria (`keyPath`) es la propiedad `id` de cada tarea.
 
-* **Acceso Compartido Directo:** Tanto el hilo principal (index.js) como el Service Worker (sw.js) abren una conexión directa a la base de datos local de manera asíncrona.
+* **Acceso Compartido Directo:** Tanto el hilo principal (`index.js`) como el Service Worker (`sw.js`) abren una conexión directa a la base de datos local de manera asíncrona.
 
 * **Operaciones de la Interfaz:**
 
-    - Al iniciar, la app abre una transacción readonly y ejecuta .getAll() para popular la lista gráfica de tareas.
+    - Al iniciar, la app abre una transacción `readonly` y ejecuta `.getAll()` para popular la lista gráfica de tareas.
 
-    - Al crear una tarea, ejecuta .add(nuevaTarea) en una transacción readwrite y limpia los inputs al dispararse el evento onsuccess.
+    - Al crear una tarea, ejecuta `.add(nuevaTarea)` en una transacción `readwrite` y limpia los inputs al dispararse el evento `onsuccess`.
 
-    - Al eliminar, ejecuta .delete(id) directamente.
+    - Al eliminar, ejecuta `.delete(id)` directamente.
 
 * **Operaciones del Service Worker (Segundo Plano):**
 
-    - El ciclo de reloj ejecutado por setInterval en segundo plano abre su propia conexión a la base de datos de manera periódica.
+    - El ciclo de reloj ejecutado por `setInterval` en segundo plano abre su propia conexión a la base de datos de manera periódica.
 
-    - Lee la lista de tareas usando .getAll() de forma asíncrona.
+    - Lee la lista de tareas usando `.getAll()` de forma asíncrona.
 
-    - Si una tarea cumple la hora establecida, actualiza localmente la propiedad tarea.notificada = true e impacta los cambios directamente en IndexedDB con .put(tarea).
+    - Si una tarea cumple la hora establecida, actualiza localmente la propiedad `tarea.notificada = true` e impacta los cambios directamente en IndexedDB con `.put(tarea)`.
 
-    - Se comunica de forma reactiva con la interfaz mediante un mensaje ligero (TAREA_NOTIFICADA_GLOBAL) para que el cliente simplemente vuelva a consultar IndexedDB y actualice la vista.
+    - Se comunica de forma reactiva con la interfaz mediante un mensaje ligero (`TAREA_NOTIFICADA_GLOBAL`) para que el cliente simplemente vuelva a consultar IndexedDB y actualice la vista.
