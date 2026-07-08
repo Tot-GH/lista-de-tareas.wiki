@@ -1,4 +1,4 @@
-# 📋 Product Backlog & Sprints
+Este documento detalla el plan de desarrollo ágil de la aplicación, dividido en Sprints incrementales para asegurar la calidad y el enfoque en el usuario.
 
 ## Sprint 1: Robustez de la Interfaz
 
@@ -46,7 +46,7 @@
 * **Quiero** poder asignar una categoría a mis nuevas tareas y editar la información de las que ya tengo guardadas
 * **Para** mantener mis pendientes organizados por contexto (ej. Trabajo, Personal, Estudio) y corregir errores sin necesidad de eliminar y volver a crear el registro.
 
-### ✅ Criterios de Aceptación (US-04)
+### ✅ Criterios de Aceptación
 1. **Asignación de Categorías:** El formulario de creación de tareas debe incluir un campo de selección desplegable 🔽 con las opciones estáticas: Trabajo, Personal y Estudio.
 2. **Visualización de Controles:** Cada elemento de la lista renderizado en el DOM debe mostrar su categoría asignada y un botón con el texto Editar 🔘 junto al botón de eliminar.
 3. **Modificación de Datos:** Al interactuar con el botón Editar, la aplicación debe permitir al usuario reescribir el texto, la hora y la categoría actual de esa tarea específica.
