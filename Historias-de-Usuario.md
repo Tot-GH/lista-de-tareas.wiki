@@ -38,3 +38,11 @@
 3. El Service Worker (`sw.js`) debe consultar la base de datos IndexedDB directamente para sus operaciones periódicas de verificación de alarmas, eliminando la necesidad de recibir la lista mediante mensajes `postMessage` en tiempo de ejecución.
 4. El Service Worker debe poder actualizar el estado de una tarea (`notificada = true`) directamente en la base de datos local, notificando opcionalmente a la interfaz si esta se encuentra abierta para redibujar la vista en tiempo real.
 5. El proceso debe quedar registrado en una nueva rama de Git: `feat/persistencia-indexeddb`.
+
+** Sprint 4
+
+*** Historia de Usuario 4 (US-04): Edición y Categorización de Tareas
+* **Como** usuario de la lista de tareas
+* **Quiero** poder asignar una categoría a mis nuevas tareas y editar la información de las que ya tengo guardadas
+* **Para** mantener mis pendientes organizados por contexto (ej. Trabajo, Personal, Estudio) y corregir errores sin necesidad de eliminar y volver a crear el registro.
+
