@@ -51,3 +51,13 @@ Este documento detalla el plan de desarrollo ágil de la aplicación, dividido e
 2. **Visualización de Controles:** Cada elemento de la lista renderizado en el DOM debe mostrar su categoría asignada y un botón con el texto Editar 🔘 junto al botón de eliminar.
 3. **Modificación de Datos:** Al interactuar con el botón Editar, la aplicación debe permitir al usuario reescribir el texto, la hora y la categoría actual de esa tarea específica.
 4. **Persistencia Actualizada:** Los cambios confirmados deben actualizar el registro correspondiente en la base de datos de IndexedDB usando su identificador único (id) 💾.
+
+## 📋 Sprint 5: Migración a Notificaciones Push de Alta Eficiencia
+### Historia de Usuario 5 (US-05):
+* **Como** usuario de la aplicación.
+* **Quiero** recibir alertas puntuales de mis tareas sin que la PWA agote la batería de mi dispositivo en segundo plano.
+* **Para** optimizar el rendimiento del sistema en PCs y dispositivos móviles.
+### ✅ Criterios de Aceptación:
+1. **Eliminación del Bucle Pasivo:** Remover el uso de `setInterval` e `indexedDB.open()` periódicos en `sw.js` para liberar tiempo de CPU y batería.  
+2. **Registro de Suscripción Push:** Implementar en la interfaz la obtención de la `PushSubscription` nativa del navegador mediante `registration.pushManager.subscribe()`.  
+3. **Escucha Eventual:** Configurar el evento `self.addEventListener('push')` en el Service Worker para renderizar la notificación nativa únicamente al recibir la señal del servidor.  
